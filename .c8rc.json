@@ -1,0 +1,8 @@
+{
+  "all": true,
+  "src": ["src"],
+  "include": ["src/**/*.js"],
+  "exclude": ["src/.internal/**", "test/**", "node_modules/**"],
+  "reporter": ["text", "html", "lcov"],
+  "report-dir": "coverage"
+}
