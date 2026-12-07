@@ -11,3 +11,5 @@ and LICENSE file.
 Source code folder contains a separate license file that must **NOT** be removed under any circumstances!
 Removing this license file directly violates terms and conditions of the software under testing.
 Individuals who remove or modify the license file will also carry the consequences.
+
+[![Coverage Status](https://coveralls.io/repos/github/RS-Mantere/COMP.SE.200-Group-Work/badge.svg?branch=main)](https://coveralls.io/github/RS-Mantere/COMP.SE.200-Group-Work?branch=main)
