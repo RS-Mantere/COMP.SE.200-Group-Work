@@ -1,0 +1,46 @@
+name: Tests and coverage
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Get the repository code
+      
+name: Check out code
+      uses: actions/checkout@v4
+
+      # Install Node.js. esmock needs Node 22.15 or newer.
+      
+name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 22
+        cache: npm
+
+      # Install the exact versions from package-lock.json
+      
+name: Install dependencies
+      run: npm ci
+
+      # Run all tests with c8. Writes coverage/lcov.info.
+      
+name: Run tests with coverage
+      run: npm run coverage
+
+      # Send coverage to Coveralls, even when tests fail
+      
+name: Upload coverage to Coveralls
+      if: always()
+      uses: coverallsapp/github-action@v2
+      with:
+        github-token: ${{ secrets.GITHUB_TOKEN }}
+        file: coverage/lcov.info
